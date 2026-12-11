@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Motor Sound</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#0a0a0a; color:#eee; font-family:sans-serif; display:flex; flex-direction:column; align-items:center; justify-content:center; height:100vh; overflow:hidden; }
+  h1 { font-size:1.2rem; letter-spacing:2px; margin-bottom:1rem; opacity:0.7; }
+  #speed { font-size:4rem; font-weight:bold; font-variant-numeric:tabular-nums; }
+  #unit { font-size:1rem; opacity:0.5; margin-left:4px; }
+  #engine { margin-top:1rem; padding:0.6rem 1.4rem; font-size:1rem; background:#1a1a1a; color:#eee; border:1px solid #333; border-radius:8px; }
+  #status { margin-top:1.5rem; font-size:0.85rem; opacity:0.5; }
+  .bar { width:200px; height:6px; background:#222; border-radius:3px; margin-top:1rem; overflow:hidden; }
+  .bar div { height:100%; width:0%; background:linear-gradient(90deg,#4a90d9,#22c55e); transition:width 0.2s; }
+</style>
+</head>
+<body>
+<h1>MOTOR SOUND</h1>
+<div><span id="speed">0</span><span id="unit">km/h</span></div>
+<div class="bar"><div id="bar"></div></div>
+<button id="engine">⛽ Gasolina</button>
+<p id="status">Esperando GPS...</p>
+<script>
+const AudioContext = window.AudioContext || window.webkitAudioContext;
+let ctx, master, noise, filter, gain, running = false;
+const types = {
+  gasolina: { base: 80, peak: 400, q: 2 },
+  diesel:   { base: 60, peak: 250, q: 4 },
+  electrico:{ base: 200, peak: 800, q: 1 }
+let engine = 'gasolina';
+
+function start() {
+  if (running) return;
+  ctx = new AudioContext();
+  master = ctx.createGain(); master.gain.value = 0.3; master.connect(ctx.destination);
+  noise = ctx.createBufferSource();
+  const buf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  noise.buffer = buf; noise.loop = true;
+  filter = ctx.createBiquadFilter(); filter.type = 'bandpass';
+  gain = ctx.createGain(); gain.gain.value = 0;
+  noise.connect(filter); filter.connect(gain); gain.connect(master);
+  noise.start();
+  running = true;
+  document.getElementById('status').textContent = 'Motor en marcha';
+}
+
+function update(speed) {
+  if (!running) start();
+  const t = types[engine];
+  const f = t.base + (t.peak - t.base) * Math.min(speed / 180, 1);
+  filter.frequency.setTargetAtTime(f, ctx.currentTime, 0.1);
+  filter.Q.setTargetAtTime(t.q, ctx.currentTime, 0.1);
+  const g = Math.min(speed / 30, 1) * 0.8;
+  gain.gain.setTargetAtTime(g, ctx.currentTime, 0.15);
+  document.getElementById('speed').textContent = Math.round(speed);
+  document.getElementById('bar').style.width = Math.min(speed / 180 * 100, 100) + '%';
+}
+
+document.getElementById('engine').onclick = () => {
+  const keys = Object.keys(types);
+  engine = keys[(keys.indexOf(engine) + 1) % keys.length];
+  document.getElementById('engine').textContent = engine === 'gasolina' ? '⛽ Gasolina' : engine === 'diesel' ? '🔧 Diésel' : '⚡ Eléctrico';
+};
+
+if (navigator.geolocation) {
+  let last = null, lastT = 0;
+  navigator.geolocation.watchPosition(pos => {
+    const now = Date.now() / 1000;
+    const s = pos.coords.speed;
+    if (s !== null && s >= 0) { update(s * 3.6); last = null; }
+    else if (pos.coords.latitude && last) {
+      const d = haversine(last.lat, last.lon, pos.coords.latitude, pos.coords.longitude);
+      const dt = now - lastT;
+      if (dt > 1) update(d / dt * 3.6);
+    }
+    last = { lat: pos.coords.latitude, lon: pos.coords.longitude }; lastT = now;
+  }, err => document.getElementById('status').textContent = 'GPS: ' + err.message, { enableHighAccuracy: true });
+} else {
+  document.getElementById('status').textContent = 'Sin GPS';
+  let v = 0;
+  setInterval(() => { v = (v + (Math.random() - 0.4) * 15); if (v < 0) v = 0; update(v); }, 500);
+}
+
+function haversine(a, b, c, d) {
+  const R = 6371000, p1 = a * Math.PI / 180, p2 = c * Math.PI / 180;
+  const dp = (c - a) * Math.PI / 180, dl = (d - b) * Math.PI / 180;
+  const x = Math.sin(dp/2)**2 + Math.cos(p1)*Math.cos(p2)*Math.sin(dl/2)**2;
+  return 2 * R * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x));
+}
+</script>
+</body>
+</html>
