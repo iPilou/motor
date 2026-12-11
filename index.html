@@ -224,6 +224,7 @@ function position(s,pos) {
 const rally=byId('rally'), note=byId('note');
 const speech=window.speechSynthesis;
 const notes=['¡Derecha cuatro! Cierra.', '¡Treinta, izquierda tres, se cierra!', 'Rasante. ¡No cortes!', '¡Ojo! Horquilla izquierda.', 'Derecha dos. ¡Abre!', '¡Puente! Izquierda cinco.', '¡Veinte! Frena. Derecha uno.', '¡Seguido, izquierda cuatro para derecha tres!', '¡Cincuenta! Derecha a fondo.', '¡Cierra, cierra! Izquierda dos.'];
+if(speech) speech.getVoices();
 let rallyOn=false;
 function callNote(text) {
   note.textContent=text;
@@ -237,8 +238,14 @@ function callNote(text) {
   const voices=speech.getVoices();
   const spanish=voices.filter(v=>/^es(?:[-_]|$)/i.test(v.lang));
   const peninsular=spanish.filter(v=>/^es[-_]ES$/i.test(v.lang));
-  const pool=peninsular.length?peninsular:spanish;
-  const voice=pool.find(v=>/\b(jorge|pablo|diego|andrés|alvaro|álvaro|enrique|carlos)\b/i.test(v.name)) || pool[0];
+  const masculine=v=>/\b(jorge|pablo|diego|andrés|andres|[áa]lvaro|enrique|carlos|antonio|andrew|miguel|alonso|andreu|gonzalo|alex|alejandro|manuel|javier|juan|raul|raúl|mateo|martin|martín|male|masculin[oa]|hombre)\b/i.test(v.name);
+  const voice=peninsular.find(masculine) || spanish.find(masculine);
+  if(!voice) {
+    note.textContent=text+' · Sin voz masculina identificada en español';
+    return;
+  }
+  rally.title='Voz del copiloto: '+voice.name;
+  note.textContent=voice.name+' · '+text;
   if(voice) line.voice=voice;
   speech.speak(line);
 }
