@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Motor</title>
 <style>
-:root{color-scheme:dark;font:18px system-ui,sans-serif;background:#101313;color:#eef3eb}*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px}main{width:min(100%,760px);background:#191d1b;border:1px solid #485046;border-radius:22px;padding:clamp(20px,4vw,48px)}h1{font-size:1.55rem;margin:0;color:#cbff83;letter-spacing:-.05em}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #41463e;padding-bottom:16px}output{font:600 clamp(80px,16vw,144px)/1.3 system-ui;font-variant-numeric:tabular-nums;letter-spacing:-.08em}small,label{color:#c3cabc}label{display:block;margin:20px 0 8px}select,button{width:100%;font:inherit;border-radius:10px;padding:15px}select{background:#242923;color:inherit;border:1px solid #626b61}button{background:#cbff83;color:#16200c;font-weight:700;border:0;margin-top:12px}p{min-height:1.5em;margin-bottom:0}progress{width:100%;accent-color:#cbff83}.dials,.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dials{margin:18px 0 4px}section{position:relative;text-align:center}svg{display:block;width:100%;height:auto}svg text{fill:#c4cfc5;font:9px system-ui;text-anchor:middle}.read{position:absolute;top:64%;width:100%;display:grid;justify-items:center}.read output{font:650 clamp(20px,4.5vw,36px)/1 system-ui;font-variant-numeric:tabular-nums}.read small{font-size:clamp(10px,2vw,15px)}#gear{display:block;text-align:center;color:#cbff83;font-weight:650}#demo{background:#32422d;color:white}button{cursor:pointer}p{color:#c3cabc}#demo{touch-action:none;user-select:none;-webkit-user-select:none;border:2px solid #819377;border-radius:20px 20px 10px 10px;background:repeating-linear-gradient(105deg,#394a34 0 7px,#33432e 7px 10px);min-height:75px}#demo.held{transform:translateY(3px);background:#506f37}#panel,#back{background:transparent;color:#c1cebb}#back{display:none}.driving main{width:min(100%,1200px);border:0;background:transparent;padding:0}.driving main>:not(.dials):not(#back){display:none}.driving #back{display:block;position:fixed;top:4px;left:8px;width:48px;height:48px;margin:0;padding:0;color:#9aa799;font-size:24px}.driving .dials{max-width:min(100%,175vh);margin:auto}#lights:not([hidden]){display:flex;justify-content:center;gap:12px;padding:12px}#lights i{width:clamp(20px,5vw,36px);aspect-ratio:1;border-radius:50%;background:#272c29;border:1px solid #57605b}#lights .lit{background:#ff4038;box-shadow:0 0 14px #f3353077}body.driving #lights{display:none} .dials svg circle:first-child{fill:var(--face);stroke:var(--ticks);stroke-width:var(--rim)}.dials svg line:not([stroke="#ff785f"]){stroke:var(--ticks)}.dials svg line[stroke-width="1.2"]{opacity:.55}.dials svg text,.dials svg circle:last-child{fill:var(--ticks)}.dials .read,.dials .read small{color:var(--ticks)}.dials svg path{fill:var(--needle)}</style>
-<main><header><h1>Motor</h1><small>Audio por GPS</small></header><div class="dials"><section aria-label="km/h"><svg aria-hidden="true" viewBox="0 0 200 200"><circle cx="100" cy="100" r="95" fill="#121614" stroke="#424c43"/><line transform="rotate(-135 100 100)" x1="100" y1="13" x2="100" y2="26" stroke="#c9d4c8" stroke-width="2.3"/><text x="56.15937956643405" y="147.84062043356596">0</text><line transform="rotate(-128.25 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(-121.5 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(-114.75 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(-108 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(-101.25 100 100)" x1="100" y1="13" x2="100" y2="26" stroke="#c9d4c8" stroke-width="2.3"/><text x="39.19131261499971" y="116.09559996499993">30</text><line transform="rotate(-94.5 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(-87.75 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(-81 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(-74.25 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(-67.5 100 100)" x1="100" y1="13" x2="100" y2="26" stroke="#c9d4c8" stroke-width="2.3"/><text x="42.71946898430022" y="80.27362719336443">60</text><line transform="rotate(-60.75 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(-54 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(-47.25 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(-40.5 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(-33.75 100 100)" x1="100" y1="13" x2="100" y2="26" stroke="#c9d4c8" stroke-width="2.3"/><text x="65.55464555278466" y="52.448884037242195">90</text><line transform="rotate(-27 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(-20.25 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(-13.5 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(-6.75 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(0 100 100)" x1="100" y1="13" x2="100" y2="26" stroke="#c9d4c8" stroke-width="2.3"/><text x="100" y="42">120</text><line transform="rotate(6.75 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(13.5 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(20.25 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(27 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(33.75 100 100)" x1="100" y1="13" x2="100" y2="26" stroke="#c9d4c8" stroke-width="2.3"/><text x="134.44535444721532" y="52.448884037242195">150</text><line transform="rotate(40.5 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(47.25 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(54 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(60.75 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(67.5 100 100)" x1="100" y1="13" x2="100" y2="26" stroke="#c9d4c8" stroke-width="2.3"/><text x="157.28053101569978" y="80.27362719336443">180</text><line transform="rotate(74.25 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(81 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(87.75 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(94.5 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(101.25 100 100)" x1="100" y1="13" x2="100" y2="26" stroke="#c9d4c8" stroke-width="2.3"/><text x="160.8086873850003" y="116.09559996499993">210</text><line transform="rotate(108 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(114.75 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(121.5 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(128.25 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(135 100 100)" x1="100" y1="13" x2="100" y2="26" stroke="#c9d4c8" stroke-width="2.3"/><text x="143.84062043356596" y="147.84062043356596">240</text><g id="speedNeedle" transform="rotate(-135 100 100)"><path d="M97 104 L100 24 L103 104Z" fill="#cbff83"/></g><circle cx="100" cy="100" r="6" fill="#c6d3bf"/></svg><div class="read"><output id="speed">—</output><small>km/h</small></div></section><section aria-label="Cuentarrevoluciones"><svg aria-hidden="true" viewBox="0 0 200 200"><circle cx="100" cy="100" r="95" fill="#121614" stroke="#424c43"/><line transform="rotate(-135 100 100)" x1="100" y1="13" x2="100" y2="26" stroke="#c9d4c8" stroke-width="2.3"/><line transform="rotate(-128.25 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(-121.5 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(-114.75 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(-108 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(-101.25 100 100)" x1="100" y1="13" x2="100" y2="26" stroke="#c9d4c8" stroke-width="2.3"/><line transform="rotate(-94.5 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(-87.75 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(-81 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(-74.25 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(-67.5 100 100)" x1="100" y1="13" x2="100" y2="26" stroke="#c9d4c8" stroke-width="2.3"/><line transform="rotate(-60.75 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(-54 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(-47.25 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(-40.5 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(-33.75 100 100)" x1="100" y1="13" x2="100" y2="26" stroke="#c9d4c8" stroke-width="2.3"/><line transform="rotate(-27 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(-20.25 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(-13.5 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(-6.75 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(0 100 100)" x1="100" y1="13" x2="100" y2="26" stroke="#c9d4c8" stroke-width="2.3"/><line transform="rotate(6.75 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(13.5 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(20.25 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(27 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(33.75 100 100)" x1="100" y1="13" x2="100" y2="26" stroke="#c9d4c8" stroke-width="2.3"/><line transform="rotate(40.5 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(47.25 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(54 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(60.75 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(67.5 100 100)" x1="100" y1="13" x2="100" y2="26" stroke="#c9d4c8" stroke-width="2.3"/><line transform="rotate(74.25 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(81 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(87.75 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#616d64" stroke-width="1.2"/><line transform="rotate(94.5 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#ff785f" stroke-width="1.2"/><line transform="rotate(101.25 100 100)" x1="100" y1="13" x2="100" y2="26" stroke="#ff785f" stroke-width="2.3"/><line transform="rotate(108 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#ff785f" stroke-width="1.2"/><line transform="rotate(114.75 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#ff785f" stroke-width="1.2"/><line transform="rotate(121.5 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#ff785f" stroke-width="1.2"/><line transform="rotate(128.25 100 100)" x1="100" y1="13" x2="100" y2="19" stroke="#ff785f" stroke-width="1.2"/><line transform="rotate(135 100 100)" x1="100" y1="13" x2="100" y2="26" stroke="#ff785f" stroke-width="2.3"/><g id="rpmNeedle" transform="rotate(-135 100 100)"><path d="M97 104 L100 24 L103 104Z" fill="#cbff83"/></g><circle cx="100" cy="100" r="6" fill="#c6d3bf"/></svg><div class="read"><small>RPM</small></div></section></div><span id="gear">Marcha —</span>
+:root{color-scheme:dark;font:18px system-ui,sans-serif;background:#101313;color:#eef3eb}*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px}main{width:min(100%,760px);background:#191d1b;border:1px solid #485046;border-radius:22px;padding:clamp(20px,4vw,48px)}h1{font-size:1.55rem;margin:0;color:#cbff83;letter-spacing:-.05em}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #41463e;padding-bottom:16px}output{font:600 clamp(80px,16vw,144px)/1.3 system-ui;font-variant-numeric:tabular-nums;letter-spacing:-.08em}small,label{color:#c3cabc}label{display:block;margin:20px 0 8px}select,button{width:100%;font:inherit;border-radius:10px;padding:15px}select{background:#242923;color:inherit;border:1px solid #626b61}button{background:#cbff83;color:#16200c;font-weight:700;border:0;margin-top:12px}p{min-height:1.5em;margin-bottom:0}progress{width:100%;accent-color:#cbff83}.dials,.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dials{margin:18px 0 4px}section{position:relative;text-align:center}svg{display:block;width:100%;height:auto}svg text{fill:#c4cfc5;font:9px system-ui;text-anchor:middle}.read{position:absolute;top:64%;width:100%;display:grid;justify-items:center}.read output{font:650 clamp(20px,4.5vw,36px)/1 system-ui;font-variant-numeric:tabular-nums}.read small{font-size:clamp(10px,2vw,15px)}#gear{display:block;text-align:center;color:#cbff83;font-weight:650}#demo{background:#32422d;color:white}button{cursor:pointer}p{color:#c3cabc}#demo{touch-action:none;user-select:none;-webkit-user-select:none;border:2px solid #819377;border-radius:20px 20px 10px 10px;background:repeating-linear-gradient(105deg,#394a34 0 7px,#33432e 7px 10px);min-height:75px}#demo.held{transform:translateY(3px);background:#506f37}#panel,#back{background:transparent;color:#c1cebb}#back{display:none}.driving main{width:min(100%,1200px);border:0;background:transparent;padding:0}.driving main>:not(.dials):not(#back){display:none}.driving #back{display:block;position:fixed;top:4px;left:8px;width:48px;height:48px;margin:0;padding:0;color:#9aa799;font-size:24px}.driving .dials{max-width:min(100%,175vh);margin:auto}#lights:not([hidden]){display:flex;justify-content:center;gap:12px;padding:12px}#lights i{width:clamp(20px,5vw,36px);aspect-ratio:1;border-radius:50%;background:#272c29;border:1px solid #57605b}#lights .lit{background:#ff4038;box-shadow:0 0 14px #f3353077}body.driving #lights{display:none} .dials svg circle:first-child{fill:var(--face);stroke:var(--ticks);stroke-width:var(--rim)}.dials svg line[stroke="var(--ticks)"]{stroke:var(--ticks)}.dials svg line[stroke-width="1.2"]{opacity:.55}.dials svg text,.dials svg circle:last-child{fill:var(--ticks)}.dials .read,.dials .read small{color:var(--ticks)}.dials svg path{fill:var(--needle)}.dial-caption{font:600 clamp(14px,2.4vw,23px) system-ui;color:#dce7dc}.dial-caption output{font:inherit;letter-spacing:0}.dials svg g polygon{fill:var(--needle);stroke:none}.dials svg circle[fill="none"]{fill:none}.dials svg circle[fill="var(--needle)"]{fill:var(--needle)}</style>
+<main><header><h1>Motor</h1><small>Audio por GPS</small></header><div class="dials"></div><span id="gear">Marcha —</span>
 <label for="dialStyle">Estilo de relojes</label><select id="dialStyle"><option>Original</option><option>Rally de tierra</option><option>Cronógrafo marfil</option><option>Aviación nocturna</option><option>Gran Turismo</option><option>Monoplaza</option><option>Neón Tokio</option><option>Submarino</option><option>Retro ámbar</option><option>Glaciar</option><option>Acero clásico</option><option>Órbita</option></select><label for="engine">Perfil de motor</label><select id="engine"><option>⚡ Eléctrico</option><option selected>⛽ Gasolina</option><option>🚛 Diésel</option><option>🔋 Híbrido</option><option>🏎️ Deportivo / V8</option><option>🛵 Ciclomotor trucado</option><option>🦆 Pato cabreado</option><option>🛸 Nave de marcianos</option></select><div class="actions"><button id="toggle">Iniciar GPS</button><button id="demo">Acelerador · mantén para arrancar</button></div><div id="lights" aria-hidden="true" hidden><i></i><i></i><i></i><i></i><i></i></div><button id="race">Salida F1</button><button id="rally" aria-pressed="false">Copiloto de rally · desactivado</button><small id="note" role="status"></small><button id="panel">Solo relojes</button><button id="back" aria-label="Volver a los controles">‹</button><p role="status" id="status">GPS y sonido desactivados</p></main>
 <script>
 'use strict';
@@ -11,11 +11,11 @@ const byId = id => document.getElementById(id);
 const dialStyles=[["Original","121614","c9d4c8","cbff83",1,26,3],["Rally de tierra","28231f","fff2cd","ff703e",3,31,4],["Cronógrafo marfil","f0e5ca","473c32","933d28",2,24,2],["Aviación nocturna","101813","b4e2a8","e6ffbd",4,30,3],["Gran Turismo","171b24","d8e6ff","ff555d",3,28,2],["Monoplaza","161620","ffec82","ffe332",5,33,5],["Neón Tokio","190f24","ed9cff","42fff0",2,29,2],["Submarino","092328","8ad4c6","f4bf72",6,23,4],["Retro ámbar","241909","f7bd61","fff0ac",2,27,3],["Glaciar","e0eff3","294b61","006ca6",4,32,2],["Acero clásico","d5d4ce","292c30","b51631",5,22,2],["Órbita","11182d","95b3ff","faf2ff",1,34,4]];
 const styleSelect=byId('dialStyle');
 function applyDialStyle(){
-  const [name,face,ticks,needle,rim,length,width]=dialStyles[styleSelect.selectedIndex];
+  const [name,face,ticks,needle,rim]=dialStyles[styleSelect.selectedIndex];
   const dials=document.querySelector('.dials');
   for(const [key,value] of Object.entries({face:'#'+face,ticks:'#'+ticks,needle:'#'+needle,rim})) dials.style.setProperty('--'+key,value);
-  dials.querySelectorAll('line[stroke-width="2.3"]').forEach(mark=>mark.setAttribute('y2',length));
-  dials.querySelectorAll('g path').forEach(path=>path.setAttribute('d','M'+(100-width)+' 104 L100 24 L'+(100+width)+' 104Z'));
+  buildInstruments(styleSelect.selectedIndex);
+  if(active) render(active);
   try { localStorage.setItem('motor.dialStyle',name); } catch {}
 }
 try {
@@ -23,19 +23,18 @@ try {
   if(saved>=0) styleSelect.selectedIndex=saved;
 } catch {}
 styleSelect.onchange=applyDialStyle;
-applyDialStyle();
 const engine = byId('engine'), button = byId('toggle');
 const statusText = text => { byId('status').textContent = text; };
 // Espectro de escape, pulsos de encendido por vuelta y nivel de admisión.
 const profiles = [
-  {orders:[1,.06,.02], pulses:5, air:.002},
-  {orders:[1,.66,.42,.3,.19,.15,.09], pulses:2, air:.06},
-  {orders:[.85,.94,.46,.72,.28,.45,.18,.23], pulses:2, air:.18},
-  {orders:[1,.36,.19,.12,.08], pulses:2, air:.025},
-  {orders:[.75,1,.46,.7,.33,.41,.17,.22], pulses:4, air:.09},
-  {orders:[.55,1,.85,.58,.75,.49,.42,.3,.22,.21], pulses:1, air:.14, moped:true},
-  {orders:[.32,.9,1,.65,.3,.2], pulses:2, air:.085, effect:'duck'},
-  {orders:[1,.04,.16,.03], pulses:4, air:.002, effect:'space'}
+  {limit:15500,accel:24,gears:[220],orders:[1,.06,.02], pulses:5, air:.002},
+  {limit:6600,accel:17,gears:[22,41,66,98,142,185],orders:[1,.66,.42,.3,.19,.15,.09], pulses:2, air:.06},
+  {limit:4400,accel:12,gears:[16,31,53,81,118,160],orders:[.85,.94,.46,.72,.28,.45,.18,.23], pulses:2, air:.18},
+  {limit:6100,accel:19,gears:[28,58,96,145,195],orders:[1,.36,.19,.12,.08], pulses:2, air:.025},
+  {limit:9500,accel:37,gears:[38,72,112,159,212,267,320],orders:[.75,1,.46,.7,.33,.41,.17,.22], pulses:4, air:.09},
+  {limit:8600,accel:9,gears:[12,23,37,55,75],orders:[.55,1,.85,.58,.75,.49,.42,.3,.22,.21], pulses:1, air:.14, moped:true},
+  {limit:5100,accel:11,gears:[9,20,36,60],orders:[.32,.9,1,.65,.3,.2], pulses:2, air:.085, effect:'duck'},
+  {limit:18000,accel:45,gears:[55,125,225,360],orders:[1,.04,.16,.03], pulses:4, air:.002, effect:'space'}
 ];
 let active = null;
 function distance(a,b) {
@@ -72,10 +71,9 @@ function beep(ctx) {
 }
 function smooth(s,param,value) { param.setTargetAtTime(value,s.ctx.currentTime,.12); }
 // Velocidades al corte de cada relación virtual, en km/h.
-const shiftSpeeds = [18,32,49,68,90,120];
-const limits = [8000,6500,4500,6000,7500,8000,6000,8000];
 function transmission(s,now) {
   const speed=s.speed || 0;
+  const {gears:shiftSpeeds,limit}=profiles[engine.selectedIndex];
   let ceiling=shiftSpeeds[s.gear];
   if(speed < shiftSpeeds[s.gear-1]*.78 && s.gear>0) {
     s.gear--; s.cutSince=null;
@@ -86,19 +84,75 @@ function transmission(s,now) {
     }
   } else s.cutSince=null;
   ceiling=shiftSpeeds[s.gear];
-  const limit=limits[engine.selectedIndex];
-  const rpm=Math.min(limit,Math.max(800,speed/ceiling*limit));
+
+  const rpm=Math.min(limit,Math.max(shiftSpeeds.length===1?0:800,speed/ceiling*limit));
   return {rpm,limit,cut:s.cutSince!==null};
 }
-function gauge(id,value,max) {
+// Mecanismos y recorridos de los doce cuadros. Los diseños lineales usan un cursor
+// móvil y los sectoriales sitúan el pivote en el extremo inferior de la escala.
+const layouts=[
+  ['round',-135,135],['hood',-104,104],['watch',-150,150],
+  ['bank',-90,90],['twin',-165,105],['segments',0,0],
+  ['ladder',0,0],['port',-145,145],['radio',0,0],
+  ['fan',-68,68],['drum',-180,0],['orbit',-155,155]
+];
+function buildInstruments(index) {
+  const [kind,start,end]=layouts[index];
+  const linear=['segments','ladder','radio'].includes(kind);
+  const low=['fan','drum','bank','hood'].includes(kind);
+  const cy=low?136:93, radius=low?82:75;
+  const point=(angle,r)=>[100+r*Math.sin(angle*Math.PI/180),cy-r*Math.cos(angle*Math.PI/180)];
+  const line=(a,b,color,width)=>'<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+color+'" stroke-width="'+width+'"/>';
+  const drive=profiles[engine.selectedIndex], top=drive.gears[drive.gears.length-1];
+  const panel=document.querySelector('.dials');
+  panel.innerHTML=['speed','rpm'].map(id=>{
+    const speed=id==='speed', max=speed?top:drive.limit;
+    const rect=(x,y,w,height,rx)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+height+'" rx="'+rx+'" fill="var(--face)" stroke="var(--ticks)"/>';
+    const ring=(x,y,r)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="none" stroke="var(--ticks)" opacity=".55"/>';
+    const polygon=points=>'<polygon points="'+points+'" fill="var(--face)" stroke="var(--ticks)" stroke-width="2"/>';
+    let body;
+    if(['round','watch','port','orbit'].includes(kind)) body='<circle cx="100" cy="93" r="87" fill="var(--face)" stroke="var(--ticks)"/>';
+    else if(kind==='fan') body=polygon('10,114 34,42 100,20 166,42 190,114 145,168 55,168');
+    else if(kind==='hood'||kind==='twin') body=polygon(kind==='hood'?'5,149 19,62 51,36 149,36 181,62 195,149':'8,131 8,58 49,13 151,13 192,58 192,131 151,169 49,169');
+    else body=rect(5,linear?43:32,190,linear?109:131,kind==='radio'?22:6);
+    if(kind==='watch') body+=ring(100,93,81)+ring(100,93,49);
+    if(kind==='port') for(let a=0;a<360;a+=45){const p=point(a,81);body+=ring(p[0],p[1],2.3);}
+    if(kind==='bank') for(let j=0;j<4;j++)body+=line([81+j*3,84+j*9],[119-j*3,84+j*9],'var(--ticks)',1);
+    if(kind==='orbit') body+=ring(100,93,53)+ring(100,93,68);
+    if(kind==='twin') body+=ring(100,93,70);
+    const n=kind==='segments'?20:kind==='watch'?60:40;
+    for(let i=0;i<=n;i++){
+      const u=i/n,major=i%(n/4)===0, color=!speed&&u>=.89?'#ff634e':'var(--ticks)';
+      const a=start+(end-start)*u, x=20+160*u;
+      if(linear){
+        const y=kind==='ladder'?123-58*u:kind==='segments'?112-32*u:86;
+        body+=line([x,y],[x,kind==='radio'?y+(major?19:8):126],color,kind==='segments'?5:1.6);
+      }else body+=line(point(a,radius),point(a,radius-(major?15:index===7?8:5)),color,major?2.8:1.3);
+      if(speed&&major){
+        const p=linear?[x,kind==='radio'?77:61]:point(a,radius-25);
+        body+='<text x="'+p[0]+'" y="'+(p[1]+3)+'">'+Math.round(max*u)+'</text>';
+      }
+    }
+    const cursor=linear?polygon('0,0 -4,9 4,9'):kind==='orbit'?'<circle cx="100" cy="'+(cy-radius+3)+'" r="5" fill="var(--needle)"/>':'<path d="M96 '+(cy+6)+' L100 '+(cy-radius+4)+' L104 '+(cy+6)+'Z"/>';
+    const transform=linear?'translate(20 128)':'rotate('+start+' 100 '+cy+')';
+    body+='<g id="'+id+'Needle" transform="'+transform+'">'+cursor+'</g>';
+    return '<section aria-label="'+(speed?'Velocímetro':'Cuentarrevoluciones')+'"><svg viewBox="0 0 200 184" aria-hidden="true">'+body+'</svg><div class="dial-caption">'+(speed?'<output id="speed">—</output> km/h':'RPM')+'</div></section>';
+  }).join('');
+}
+function gauge(id,value) {
+  const drive=profiles[engine.selectedIndex];
+  const max=id==='speed'?drive.gears[drive.gears.length-1]:drive.limit;
   if(id==='speed') byId(id).value=value===null?'—':Math.round(value);
-  byId(id+'Needle').setAttribute('transform','rotate('+(-135+270*Math.min(1,(value||0)/max))+' 100 100)');
+  const [kind,start,end]=layouts[styleSelect.selectedIndex];
+  const u=Math.min(1,(value||0)/max), cy=['fan','drum','bank','hood'].includes(kind)?136:93;
+  const transform=['segments','radio','ladder'].includes(kind)?'translate('+(20+160*u)+' 128)':'rotate('+(start+(end-start)*u)+' 100 '+cy+')';
+  byId(id+'Needle').setAttribute('transform',transform);
 }
 function render(s) {
   const now=performance.now();
   const {rpm,limit,cut}=transmission(s,now);
   const index=engine.selectedIndex, profile=profiles[index];
-  const load=(rpm-800)/(limit-800);
+  const load=Math.max(0,(rpm-800)/(limit-800));
   const wobble=profile.moped ? (1-load)*(.06*Math.sin(now*.023)+.035*Math.sin(now*.041)) : 0;
   let hz=rpm*profile.pulses/60*(1+wobble);
   const throttle=s.demo?(held?1:0):s.throttle;
@@ -124,7 +178,7 @@ function render(s) {
   smooth(s,s.hiss.gain,profile.air*(.2+throttle));
   const chop=cut && Math.floor((now-s.cutSince)/75)%2===0;
   s.master.gain.setTargetAtTime(audible && !chop ? (.045+.10*load+.06*throttle)*envelope : 0,s.ctx.currentTime,.025);
-  gauge('speed',s.speed,240); gauge('rpm',s.speed===null?null:audible?rpm:0,8000);
+  gauge('speed',s.speed); gauge('rpm',s.speed===null?null:audible?rpm:0);
   byId('gear').textContent=s.speed===null?'Marcha —':'Marcha '+(s.gear+1)+(cut?' · CORTE':'');
   const message=s.message || (s.demo?(held?'Pedal · Acelerando':s.speed?'Pedal · Freno motor':'Pedal · En reposo'):audible?'GPS activo · Sonido activo':'GPS activo · Motor en silencio');
   if(byId('status').textContent!==message) statusText(message);
@@ -183,7 +237,7 @@ function stop(message='GPS y sonido desactivados') {
     if(s.watch!=null) navigator.geolocation.clearWatch(s.watch);
     clearInterval(s.timer); s.ctx.close().catch(()=>{});
   }
-  release(); setPanel(false); byId('lights').hidden=true; byId('race').textContent='Salida F1'; byId('race').disabled=false; button.textContent='Iniciar GPS'; gauge('rpm',null,8000); gauge('speed',null,240); byId('gear').textContent='Marcha —';
+  release(); setPanel(false); byId('lights').hidden=true; byId('race').textContent='Salida F1'; byId('race').disabled=false; button.textContent='Iniciar GPS'; gauge('rpm',null); gauge('speed',null); byId('gear').textContent='Marcha —';
   statusText(message);
 }
 async function start(demo,race=false) {
@@ -225,8 +279,9 @@ async function start(demo,race=false) {
         }
         if(held) s.message='';
         const before=s.speed;
-        const acceleration=held ? 14/(1+.24*s.gear) : -(3+s.speed*.055);
-        s.speed=Math.max(0,Math.min(120,s.speed+acceleration*dt));
+        const drive=profiles[engine.selectedIndex];
+        const acceleration=held ? drive.accel/(1+.24*s.gear) : -(3+s.speed*.055);
+        s.speed=Math.max(0,Math.min(drive.gears[drive.gears.length-1],s.speed+acceleration*dt));
         metres+=(before+s.speed)*dt/7.2;
         if(rallyOn && metres>=nextNote && !speech?.speaking && !speech?.pending) {
           callNote(notes[noteIndex++ % notes.length]);
@@ -287,6 +342,15 @@ function setPanel(on) {
 byId('panel').onclick=()=>setPanel(true);
 byId('back').onclick=()=>{ setPanel(false); byId('panel').focus(); };
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') setPanel(false); });
-engine.onchange=()=>{ if(active) render(active); };
+engine.onchange=()=>{
+  const gears=profiles[engine.selectedIndex].gears;
+  if(active) {
+    if(active.demo) active.speed=Math.min(active.speed,gears[gears.length-1]);
+    const match=gears.findIndex(end=>end>=(active.speed||0));
+    active.gear=match<0?gears.length-1:match; active.cutSince=null;
+  }
+  applyDialStyle();
+};
+applyDialStyle();
 window.addEventListener('pagehide',()=>stop());
 </script></html>
