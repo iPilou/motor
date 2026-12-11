@@ -201,7 +201,7 @@ function render(s) {
   s.master.gain.setTargetAtTime(audible && !chop ? (.045+.10*load+.06*throttle)*envelope : 0,s.ctx.currentTime,.025);
   gauge('speed',s.speed); gauge('rpm',s.speed===null?null:audible?rpm:0);
   byId('gear').textContent=s.speed===null?'Marcha —':'Marcha '+(s.gear+1)+(cut?' · CORTE':'');
-  const message=s.message || (s.demo?(held?'Pedal · Acelerando':s.speed?'Pedal · Freno motor':'Pedal · En reposo'):audible?'GPS activo · Sonido activo':'GPS activo · Motor en silencio');
+  const message=s.demo && s.ctx.state!=='running' ? 'Suelta el pedal para activar el sonido' : s.message || (s.demo?(held?'Pedal · Acelerando':s.speed?'Pedal · Freno motor':'Pedal · En reposo'):audible?'GPS activo · Sonido activo':'GPS activo · Motor en silencio');
   if(byId('status').textContent!==message) statusText(message);
 }
 function resetFix(s,message) {
@@ -244,9 +244,8 @@ async function start(demo,race=false) {
   try {
     const ctx=new (window.AudioContext || window.webkitAudioContext)();
     s={ctx,demo,throttle:.4,gear:0,cutSince:null,last:null,stationary:Date.now(),speed:demo?0:null,message:demo?'':'Buscando señal GPS'}; active=s;
+    wakeAudio(s);
     Object.assign(s,voice(ctx)); if(!demo) button.textContent='Detener GPS'; byId('race').disabled=!demo; render(s);
-    // El pedal mueve la simulación incluso si el navegador tarda en activar el audio.
-    ctx.resume().catch(()=>{ if(active===s) s.message='Audio no disponible'; });
     let previous=performance.now(), litCount=0;
     const began=previous, lightsOut=5000+Math.random()*1600;
     if(race) {
@@ -302,18 +301,28 @@ let held=false, pointer=null;
 function release() {
   held=false; pointer=null; pedal.classList.remove('held');
 }
+// En pantallas táctiles algunos navegadores conceden la activación al soltar.
+function wakeAudio(s=active) {
+  if(!s || s.ctx.state==='running' || s.ctx.state==='closed') return;
+  s.ctx.resume().catch(()=>{});
+}
 function press() {
   if(held) return;
   if(active && !active.demo) stop();
   held=true; pedal.classList.add('held');
   if(!active) start(true);
+  else wakeAudio();
 }
 pedal.onpointerdown=e=>{
   if(e.isPrimary===false || (e.pointerType==='mouse' && e.button!==0)) return;
   e.preventDefault(); press(); pointer=e.pointerId; if(pedal.setPointerCapture) pedal.setPointerCapture(pointer);
 };
 function lift(e) { if(e.pointerId===pointer) release(); }
-pedal.onpointerup=pedal.onpointercancel=pedal.onlostpointercapture=lift;
+pedal.onpointerup=e=>{ if(e.pointerId===pointer) wakeAudio(); lift(e); };
+pedal.onpointercancel=pedal.onlostpointercapture=lift;
+pedal.addEventListener('touchstart',()=>{ if(held) wakeAudio(); },{passive:true});
+pedal.addEventListener('touchend',()=>wakeAudio(),{passive:true});
+pedal.onclick=()=>wakeAudio();
 if(!window.PointerEvent) {
   pedal.ontouchstart=e=>{ e.preventDefault(); press(); };
   pedal.ontouchend=pedal.ontouchcancel=release;
