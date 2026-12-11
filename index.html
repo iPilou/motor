@@ -133,10 +133,24 @@ function buildInstruments(index) {
         body+='<text x="'+p[0]+'" y="'+(p[1]+3)+'">'+Math.round(max*u)+'</text>';
       }
     }
+    if(!speed){
+      const step=max>10000?3000:max>6000?2000:1000;
+      const labels=[0];
+      for(let rpm=step;rpm<max-step*.55;rpm+=step) labels.push(rpm);
+      labels.push(max);
+      for(const rpm of labels){
+        const u=rpm/max, angle=start+(end-start)*u, x=20+160*u;
+        const p=linear?[x,kind==='radio'?77:61]:point(angle,radius-25);
+        if(!linear) body+=line(point(angle,radius),point(angle,radius-14),u>=.89?'#ff634e':'var(--ticks)',2);
+        else body+=line([x,p[1]+6],[x,p[1]+10],'var(--ticks)',1.5);
+        const label=String(rpm/1000).replace('.',',');
+        body+='<text x="'+p[0]+'" y="'+(p[1]+3)+'">'+label+'</text>';
+      }
+    }
     const cursor=linear?polygon('0,0 -4,9 4,9'):kind==='orbit'?'<circle cx="100" cy="'+(cy-radius+3)+'" r="5" fill="var(--needle)"/>':'<path d="M96 '+(cy+6)+' L100 '+(cy-radius+4)+' L104 '+(cy+6)+'Z"/>';
     const transform=linear?'translate(20 128)':'rotate('+start+' 100 '+cy+')';
     body+='<g id="'+id+'Needle" transform="'+transform+'">'+cursor+'</g>';
-    return '<section aria-label="'+(speed?'Velocímetro':'Cuentarrevoluciones')+'"><svg viewBox="0 0 200 184" aria-hidden="true">'+body+'</svg><div class="dial-caption">'+(speed?'<output id="speed">—</output> km/h':'RPM')+'</div></section>';
+    return '<section aria-label="'+(speed?'Velocímetro':'Cuentarrevoluciones')+'"><svg viewBox="0 0 200 184" aria-hidden="true">'+body+'</svg><div class="dial-caption">'+(speed?'<output id="speed">—</output> km/h':'× 1.000 rpm')+'</div></section>';
   }).join('');
 }
 function gauge(id,value) {
