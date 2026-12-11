@@ -43,6 +43,34 @@ function distance(a,b) {
     Math.cos(a.latitude*rad)*Math.cos(b.latitude*rad)*Math.sin((b.longitude-a.longitude)*rad/2)**2;
   return 12742000*Math.asin(Math.sqrt(Math.min(1,h)));
 }
+// Ocho ciclos distintos por bucle. Las dos bancadas del V8 llegan al escape
+// con distinta intensidad y recorrido; el dos tiempos dispara cada vuelta.
+const exhausts=[
+  null,
+  {beats:[1,.92,1.04,.96],turns:2,body:117,bark:490,decay:.010,pipe:175},
+  {beats:[1,.82,1.07,.91],turns:2,body:83,bark:960,decay:.006,pipe:118},
+  {beats:[1,.88,1,.95],turns:2,body:130,bark:410,decay:.012,pipe:220},
+  {beats:[1,.63,.94,1.12,.65,1.06,.68,.78],turns:2,body:92,bark:345,decay:.016,pipe:140},
+  {beats:[1],turns:1,body:194,bark:1070,decay:.007,pipe:440}
+];
+function exhaustLoop(ctx,spec){
+  const cycle=spec.turns/30, length=Math.round(ctx.sampleRate*cycle*8);
+  const buffer=ctx.createBuffer(1,length,ctx.sampleRate), data=buffer.getChannelData(0);
+  for(let c=0;c<8;c++) spec.beats.forEach((weight,b)=>{
+    const start=Math.round((c+b/spec.beats.length)*length/8+Math.random()*ctx.sampleRate*.00055);
+    const strength=weight*(.92+.16*Math.random());
+    for(let i=0;i<ctx.sampleRate*spec.decay*6;i++){
+      const t=i/ctx.sampleRate, env=Math.exp(-t/spec.decay);
+      const body=Math.sin(2*Math.PI*spec.body*t)*(1-Math.exp(-t*1900));
+      const bark=Math.exp(-t*680)*(Math.sin(2*Math.PI*spec.bark*t)+.32*(Math.random()*2-1));
+      data[(start+i)%length]+=strength*env*(body+.63*bark);
+    }
+  });
+  let peak=.001;
+  for(const sample of data) peak=Math.max(peak,Math.abs(sample));
+  for(let i=0;i<length;i++) data[i]/=peak;
+  return buffer;
+}
 function voice(ctx) {
   const master = ctx.createGain(), filter = ctx.createBiquadFilter();
   const main = ctx.createOscillator(), harmonic = ctx.createOscillator();
@@ -52,12 +80,15 @@ function voice(ctx) {
   for(let i=0;i<samples.length;i++) samples[i]=Math.random()*2-1;
   noise.buffer=buffer; noise.loop=true; harmonic.type='triangle';
   blend.gain.value=.28; master.gain.value=0;
-  main.connect(filter); harmonic.connect(blend); blend.connect(filter);
+  const tonal=ctx.createGain(), exhaust=ctx.createGain(), pipe=ctx.createBiquadFilter();
+  pipe.type='peaking'; pipe.Q.value=1.1; pipe.gain.value=5;
+  exhaust.gain.value=0; exhaust.connect(pipe); pipe.connect(filter);
+  main.connect(tonal); tonal.connect(filter); harmonic.connect(blend); blend.connect(filter);
   noise.connect(hiss); hiss.connect(filter); filter.connect(master); master.connect(ctx.destination);
   main.start(); harmonic.start(); noise.start();
   const waves=profiles.map(({orders})=>ctx.createPeriodicWave(
     new Float32Array(orders.length+1),Float32Array.from([0,...orders])));
-  return {main,harmonic,filter,master,hiss,blend,waves};
+  return {main,harmonic,filter,master,hiss,blend,waves,tonal,exhaust,pipe,loops:[]};
 }
 function beep(ctx) {
   const tone=ctx.createOscillator(), envelope=ctx.createGain(), now=ctx.currentTime;
@@ -176,9 +207,27 @@ function render(s) {
   const load=Math.max(0,(rpm-800)/(limit-800));
   const wobble=profile.moped ? (1-load)*(.06*Math.sin(now*.023)+.035*Math.sin(now*.041)) : 0;
   let hz=rpm*profile.pulses/60*(1+wobble);
+  if(index===0) hz=48+rpm*.071;
   const throttle=s.demo?(held?1:0):s.throttle;
   const audible=s.speed!==null && (s.speed>0 || Date.now()-s.stationary<4000);
-  if(s.profile!==index) { s.main.setPeriodicWave(s.waves[index]); s.profile=index; }
+  const spec=exhausts[index];
+  if(s.profile!==index){
+    if(s.exhaustSource){s.exhaustSource.stop(); s.exhaustSource.disconnect(); s.exhaustSource=null;}
+    if(spec){
+      s.loops[index] ||= exhaustLoop(s.ctx,spec);
+      const source=s.ctx.createBufferSource();
+      source.buffer=s.loops[index]; source.loop=true;
+      source.playbackRate.value=rpm/1800;
+      source.connect(s.exhaust); source.start(); s.exhaustSource=source;
+      s.pipe.frequency.value=spec.pipe;
+    }
+    s.main.setPeriodicWave(s.waves[index]); s.profile=index;
+  }
+  smooth(s,s.tonal.gain,spec?(index===3?.16:.025):1);
+  if(s.exhaustSource){
+    smooth(s,s.exhaustSource.playbackRate,rpm/1800);
+    smooth(s,s.exhaust.gain,.58+.65*throttle);
+  }
   // La fase continua evita reiniciar el graznido o el barrido al cambiar de marcha.
   const dt=Math.min(.15,(now-(s.effectTime ?? now))/1000);
   s.effectTime=now;
@@ -194,8 +243,8 @@ function render(s) {
   smooth(s,s.main.frequency,hz);
   // El V8 refuerza el orden inferior. El híbrido añade el silbido eléctrico.
   smooth(s,s.harmonic.frequency,hz*(profile.effect==='space'?1.506:profile.moped?4+2*load:index===3?5:index===0?2:.5));
-  smooth(s,s.blend.gain,profile.moped ? .3+.45*load : index===0?.08:.18+.17*throttle);
-  smooth(s,s.filter.frequency,Math.min(6000,220+hz*(2+5*throttle)));
+  smooth(s,s.blend.gain,spec?(index===3?.10+.10*load:.035):index===0?.13+.12*load:.18+.17*throttle);
+  smooth(s,s.filter.frequency,spec?450+1100*load+throttle*(700+2100*load):Math.min(6000,220+hz*(2+5*throttle)));
   smooth(s,s.hiss.gain,profile.air*(.2+throttle));
   const chop=cut && Math.floor((now-s.cutSince)/75)%2===0;
   s.master.gain.setTargetAtTime(audible && !chop ? (.045+.10*load+.06*throttle)*envelope : 0,s.ctx.currentTime,.025);
