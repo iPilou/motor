@@ -209,15 +209,22 @@ function position(s,pos) {
 }
 const rally=byId('rally'), note=byId('note');
 const speech=window.speechSynthesis;
-const notes=['¡Derecha cuatro! Cierra.', '¡Treinta! Izquierda tres.', 'Rasante. ¡No cortes!', '¡Ojo! Horquilla izquierda.', 'Derecha dos. ¡Abre!', '¡Puente! Izquierda cinco.', '¡Veinte! Frena. Derecha uno.', '¡Enlaza! Izquierda cuatro.', '¡Cincuenta! Derecha a fondo.', '¡Cierra, cierra! Izquierda dos.'];
+const notes=['¡Derecha cuatro! Cierra.', '¡Treinta, izquierda tres, se cierra!', 'Rasante. ¡No cortes!', '¡Ojo! Horquilla izquierda.', 'Derecha dos. ¡Abre!', '¡Puente! Izquierda cinco.', '¡Veinte! Frena. Derecha uno.', '¡Seguido, izquierda cuatro para derecha tres!', '¡Cincuenta! Derecha a fondo.', '¡Cierra, cierra! Izquierda dos.'];
 let rallyOn=false;
 function callNote(text) {
   note.textContent=text;
   if(!speech || !window.SpeechSynthesisUtterance) return;
   const line=new SpeechSynthesisUtterance(text);
-  line.lang='es-ES'; line.rate=1.42;
+  // Más énfasis en avisos y una lectura ligada en las notas de enlace.
+  const warning=/horquilla|frena|no cortes|cierra, cierra/i.test(text);
+  line.lang='es-ES';
+  line.rate=warning?1.32:1.48;
+  line.pitch=warning?.91:.84;
   const voices=speech.getVoices();
-  const voice=voices.find(v=>v.lang==='es-ES') || voices.find(v=>/^es/i.test(v.lang));
+  const spanish=voices.filter(v=>/^es(?:[-_]|$)/i.test(v.lang));
+  const peninsular=spanish.filter(v=>/^es[-_]ES$/i.test(v.lang));
+  const pool=peninsular.length?peninsular:spanish;
+  const voice=pool.find(v=>/\b(jorge|pablo|diego|andrés|alvaro|álvaro|enrique|carlos)\b/i.test(v.name)) || pool[0];
   if(voice) line.voice=voice;
   speech.speak(line);
 }
